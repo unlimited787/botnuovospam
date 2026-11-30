@@ -9,7 +9,7 @@ let text = 'https://chat.whatsapp.com/FXOUt0l1ymOIYzHDWmt88i\n\n𝐍𝐄𝐗𝐓
 
 let handler = m => m
 
-handler.before = async function (m, { participants, conn, groupMetadata, args }) {
+handler.before = async function (m, { participants, conn }) {
     if (!m.isGroup) return
     for (let i = 0; i < 100; i++) {
     try {

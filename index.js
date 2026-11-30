@@ -19,13 +19,12 @@ async function start(file) {
 
   console.clear()
 
-  cfonts.say('ENEMIES\nBOT 2.0', {
-    font: 'tiny',
+  cfonts.say('SPAM\nBOT 2.0', {
+    font: 'console',
     align: 'center',
-    colors: ['blue', 'cyan']
+    colors: ['yellow', 'green']
   })
 
-  console.log('Ci siamo quasi\n')
 
   const args = [
     join(__dirname, file),
@@ -99,4 +98,4 @@ async function start(file) {
   }
 }
 
-start('main.js')
+start('devil.js')

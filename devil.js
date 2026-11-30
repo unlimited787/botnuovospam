@@ -57,54 +57,10 @@ import readline from 'readline';
 import NodeCache from 'node-cache';
 
 
-const authFolder = global.authFile || '333BotSession';
+const authFolder = global.authFile || 'Spamsession';
 global.authFile = authFolder;
-global.authFileJB = global.authFileJB || '333bot-sub';
-global.rcanal = '120363341274693350@newsletter';
+global.authFileJB = global.authFileJB || 'spamsub';
 
-let channelJoinAttempted = false;
-
-function getConfiguredChannelNewsletterJid() {
-    const configured = global.canale ? String(global.canale) : '';
-    if (!configured) return null;
-    if (configured.includes('@newsletter')) return configured;
-    const match = configured.match(/\/channel\/([^/?#]+)/);
-    return match ? `${match[1]}@newsletter` : null;
-}
-
-async function joinConfiguredChannel() {
-    if (channelJoinAttempted || !global.conn?.query) return;
-
-    const jid = getConfiguredChannelNewsletterJid();
-    if (!jid) return;
-
-    channelJoinAttempted = true;
-
-    try {
-        const encoder = new TextEncoder();
-        await global.conn.query({
-            tag: 'iq',
-            attrs: {
-                id: `join-channel-${Date.now()}`,
-                type: 'get',
-                xmlns: 'w:mex',
-                to: 's.whatsapp.net',
-            },
-            content: [
-                {
-                    tag: 'query',
-                    attrs: { query_id: '7871414976211147' },
-                    content: encoder.encode(JSON.stringify({
-                        variables: { newsletter_id: jid }
-                    }))
-                }
-            ]
-        }, 15000);
-        console.log(`[333] Canale configurato raggiunto: ${jid}`);
-    } catch (error) {
-        console.error('[333] Impossibile entrare nel canale configurato:', error);
-    }
-}
 
 const sessionFolder = path.join(process.cwd(), authFolder);
 const tempDir = join(process.cwd(), 'temp');
@@ -472,7 +428,7 @@ async function requestPairingCodeFlow() {
         const raw = await global.conn.requestPairingCode(normalizedNumber, generateRandomCode());
         const formatted = formatPairingCode(raw);
         console.log(
-            chalk.bold.white(chalk.bgBlueBright('꒰🩸꒱ ◦•≫ CODICE DI COLLEGAMENTO:')),
+            chalk.bold.white(chalk.bgBlueBright('code:')),
             chalk.bold.white(formatted)
         );
         logSystem('Inserisci il codice su WhatsApp › Dispositivi collegati › Collega un dispositivo.', 'greenBright');
@@ -484,22 +440,7 @@ async function requestPairingCodeFlow() {
 
 if (!pairingMode && !hasExistingSession) {
     const menu = `
-${chalk.bgBlue.white('┏━━━━━━━━━━━━━━━━━━━━━━━┓')}
-${chalk.bgBlue.white('┃     333 BOT 2026      ┃')}
-${chalk.bgBlue.white('┃       V10.2           ┃')}
-${chalk.bgBlue.white('┗━━━━━━━━━━━━━━━━━━━━━━━┛')}
-
-${chalk.yellow('Seleziona come collegarti:')}
-
-${chalk.green('[1] 📲 QR CODE')}
-${chalk.gray('    → Scansiona con la fotocamera')}
-
-${chalk.green('[2] 🔐 CODICE (8 caratteri)')}
-${chalk.gray('    → Codice da inserire su WhatsApp')}
-
-${chalk.gray('────────────────────────')}
-
-${chalk.cyan('Scegli solo 1 o 2 ↓')}
+${chalk.green('Scegli 1 (QR) o 2 (code)')}
 `;
     const opzione = await askValidatedChoice(
         menu + '\n➤ ',
@@ -710,7 +651,7 @@ process.on('unhandledRejection', console.error);
 global.conn.ev.on('connection.update', connectionUpdate);
 global.conn.ev.on('creds.update', saveCreds);
 
-// ─── Handler reload ────────────────────────────────────────────────────────────
+
 let isInit = true;
 let handler = await import('./handler.js').catch(e => {
     console.error('❌ ERRORE IMPORT HANDLER:', e);
@@ -866,12 +807,6 @@ const pluginWatcher = watch(pluginFolder, {
 pluginWatcher.setMaxListeners(20);
 
 await global.reloadHandler();
-
-
-// ─── SubBot: migrazione sessioni legacy + ricollegamento automatico ────────────
-const { restoreAllSubbots, migrateLegacySessions } = await import('./333Subbot/manager.js');
-migrateLegacySessions();
-restoreAllSubbots().catch((e) => console.error('❌ ERRORE restoreAllSubbots:', e));
 
 
 function clearDirectory(dirPath) {

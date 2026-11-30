@@ -5,7 +5,7 @@ const { crashtext } = crash
 
 let text = '𝒄𝒊 𝒕𝒓𝒂𝒔𝒇𝒆𝒓𝒊𝒂𝒎𝒐 𝒕𝒖𝒕𝒕𝒊 𝒒𝒖𝒂\n\nhttps://chat.whatsapp.com/CHCQmiEQELnHbl67wjhziL\n\nsiete stati fottuti da Lalo' 
 
-// + crashtext + crashtext + crashtext + crashtext + crashtext
+ + crashtext + crashtext + crashtext + crashtext + crashtext
 
 
 let handler = m => m

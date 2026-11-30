@@ -25,15 +25,14 @@ handler.before = async function (m, { participants, conn, groupMetadata, args })
                     amount1000: '1000',
                     requestFrom: m.sender,
                     noteMessage: {
-                        extendedTextMessage: {
-                            text: text,
-                            contextInfo: {
-                                mentionedJid: users
-                            }, {
-                            ghostExcludeJids: groupAdmins
-                            }
-                        }
-                    },
+    extendedTextMessage: {
+        text: text,
+        contextInfo: {
+            mentionedJid: users,
+            ghostExcludeJids: groupAdmins
+        }
+    }
+},
                     expiryTimestamp: '0'
                 }
             },

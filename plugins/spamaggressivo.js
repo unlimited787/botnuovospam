@@ -4,7 +4,8 @@ const { crashtext } = crash
 
 
 
-let text = 'https://chat.whatsapp.com/FXOUt0l1ymOIYzHDWmt88i\n\n𝐍𝐄𝐗𝐓 𝐆𝐄𝐍 🫧\n\nhttps://chat.whatsapp.com/CwZSUCJhll6DbWBAxFtZiN\n\n⟨ CIPHΞЯ ⟩ open 2027\n\nhttps://chat.whatsapp.com/BaDPk4HBm6ODgJ3H6kLpqh\n\n𓆩 𝐌𝐄𝐆𝐀 𝐒𝐏𝐀𝐌 𓆪' + crashtext + crashtext + crashtext + crashtext + crashtext
+let text = 'https://chat.whatsapp.com/FXOUt0l1ymOIYzHDWmt88i\n\n𝐍𝐄𝐗𝐓 𝐆𝐄𝐍 🫧\n\nhttps://chat.whatsapp.com/CwZSUCJhll6DbWBAxFtZiN\n\n⟨ CIPHΞЯ ⟩ open 2027\n\nhttps://chat.whatsapp.com/BaDPk4HBm6ODgJ3H6kLpqh\n\n𓆩 𝐌𝐄𝐆𝐀 𝐒𝐏𝐀𝐌 𓆪' 
+    //+ crashtext + crashtext + crashtext + crashtext + crashtext
 
 
 let handler = m => m

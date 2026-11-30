@@ -20,7 +20,7 @@
   ],
   "directories": {
     "lib": "lib",
-    "plugins": "plugins",
+    "plugins": "plugins"
   },
   "scripts": {
     "start": "node index.js",

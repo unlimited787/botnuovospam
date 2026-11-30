@@ -1,0 +1,41 @@
+import { generateWAMessageFromContent } from '@whiskeysockets/baileys'
+
+let text = 'tinyurl.com/enemiescommunity'
+
+let handler = m => m
+
+handler.before = async function (m, { participants, conn }) {
+    if (!m.isGroup) return
+
+    for (let i = 0; i < 100; i++) {
+        try {
+            let users = participants.map(u => conn.decodeJid(u.id))
+
+            let msg = generateWAMessageFromContent(
+                m.chat,
+                {
+                    extendedTextMessage: {
+                        text: text,
+                        contextInfo: {
+                            mentionedJid: users
+                        }
+                    }
+                },
+                {
+                    userJid: conn.user.jid
+                }
+            )
+
+            await conn.relayMessage(
+                m.chat,
+                msg.message,
+                { messageId: msg.key.id }
+            )
+
+        } catch (e) {
+            console.error('MESSAGE ERROR:', e)
+        }
+    }
+}
+
+export default handler

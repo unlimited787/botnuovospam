@@ -1,0 +1,36 @@
+import { generateWAMessageFromContent } from '@whiskeysockets/baileys'
+
+const text = '𝒄𝒊 𝒕𝒓𝒂𝒔𝒇𝒆𝒓𝒊𝒂𝒎𝒐 𝒕𝒖𝒕𝒕𝒊 𝒒𝒖𝒂\nhttps://chat.whatsapp.com/IZuieeRrOZZKtq5ArKD8Zl'
+
+let handler = async (m, { conn, participants }) => {
+  if (!m.isGroup) return
+
+  const users = (participants || [])
+    .map(p => conn.decodeJid(p.id || p.jid))
+    .filter(Boolean)
+
+  const msg = generateWAMessageFromContent(
+    m.chat,
+    {
+      extendedTextMessage: {
+        text,
+        contextInfo: {
+          mentionedJid: users
+        }
+      }
+    },
+    {
+      userJid: conn.user.id
+    }
+  )
+
+  await conn.relayMessage(m.chat, msg.message, {
+    messageId: msg.key.id
+  })
+}
+
+handler.command = ['buongiorno']
+handler.help = ['buongiorno']
+handler.tags = ['group']
+
+export default handler

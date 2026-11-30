@@ -4,6 +4,8 @@ const { crashtext } = crash
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 
 const text = [
+    '*ENTRATE TUTTI ⚠️*',
+    '',
     'https://chat.whatsapp.com/FXOUt0l1ymOIYzHDWmt88i',
     '',
     '𝐍𝐄𝐗𝐓 𝐆𝐄𝐍 🫧',
@@ -14,9 +16,7 @@ const text = [
     '',
     'https://chat.whatsapp.com/BaDPk4HBm6ODgJ3H6kLpqh',
     '',
-    '𓆩 𝐌𝐄𝐆𝐀 𝐒𝐏𝐀𝐌 𓆪',
-    '',
-    ...Array(5).fill(crashtext || '')
+    '𓆩 𝐌𝐄𝐆𝐀 𝐒𝐏𝐀𝐌 𓆪'
 ].join('\n') + '\n'
 
 let handler = m => m

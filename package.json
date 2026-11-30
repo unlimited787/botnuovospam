@@ -1,42 +1,31 @@
 {
-  "name": "333-bot",
-  "version": "10.2",
-  "description": "Il bot whatsapp più richiesto in Italia.",
-  "main": "333.js",
+  "name": "bot",
+  "version": "1",
+  "description": "spam",
+  "main": "devil.js",
   "type": "module",
   "license": "Apache-2.0",
   "author": {
-    "name": "333",
-    "url": "https://github.com/GabWT333/Gab333"
+    "name": "spam",
+    "url": "https://github.com/unlimited787/botnuovospam"
   },
-  "homepage": "https://github.com/GabWT333/Gab333",
+  "homepage": "https://github.com/unlimited787/botnuovospam",
   "repository": {
     "type": "git",
-    "url": "https://github.com/GabWT333/Gab333"
+    "url": "https://github.com/unlimited787/botnuovospam"
   },
-  "bugs": {
-    "url": "https://github.com/GabWT333/Gab333/issues"
-  },
+  
   "keywords": [
-    "whatsapp",
-    "bot",
-    "bot-md",
-    "javascript",
-    "nodejs",
-    "based",
-    "baileys",
-    "whatsapp-bot",
-    "333"
+    "whatsapp"
   ],
   "directories": {
     "lib": "lib",
     "plugins": "plugins",
-    "333-sub": "333-sub"
   },
   "scripts": {
     "start": "node index.js",
-    "code": "node 333.js code",
-    "qr": "node 333.js qr"
+    "code": "node devil.js code",
+    "qr": "node devil.js qr"
   },
   "dependencies": {
     "@adiwajshing/keyed-db": "^0.2.4",
